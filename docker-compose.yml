@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: dhanova
+      POSTGRES_PASSWORD: dhanova
+      POSTGRES_DB: dhanova
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://dhanova:dhanova@db:5432/dhanova
+      SECRET_KEY: change-me
+    ports: ["8000:8000"]
+    depends_on: [db]
+volumes:
+  pgdata:
